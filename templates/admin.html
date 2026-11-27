@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import verdict_icon %}
+{% block title %}{{ t('admin_title') }}{% endblock %}
+{% macro report_row(r, show_actions) -%}
+<tr>
+  <td data-label="{{ t('col_date') }}">{{ r.paid_on }}</td>
+  <td data-label="{{ t('col_service') }}"><strong>{{ loc(r, 'name') }}</strong><br><span class="muted small">{{ loc(r, 'zone_name') }}</span></td>
+  <td data-label="{{ t('col_amount') }}">{{ r.amount|cop }}<br><span class="muted small">{{ r.price_min|cop }} – {{ r.price_max|cop }}</span></td>
+  <td data-label="{{ t('col_verdict') }}"><span class="tag tag-{{ r.verdict }}">{{ t('verdict_' ~ r.verdict) }}</span></td>
+  <td data-label="{{ t('col_comment') }}" class="comment-cell">{{ r.comment or '—' }}</td>
+  {% if show_actions %}
+  <td data-label="{{ t('col_actions') }}">
+    <form method="post" action="{{ url_for('admin_report_action', report_id=r.id) }}" class="row-actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-sm btn-success" name="action" value="approved">{{ t('approve') }}</button>
+      <button class="btn btn-sm btn-outline" name="action" value="rejected">{{ t('reject') }}</button>
+    </form>
+  </td>
+  {% else %}
+  <td data-label="{{ t('col_status') }}"><span class="tag tag-st-{{ r.status }}">{{ t('status_' ~ r.status) }}</span></td>
+  {% endif %}
+  <td data-label="">
+    <form method="post" action="{{ url_for('admin_report_action', report_id=r.id) }}" data-confirm="{{ t('confirm_delete') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-sm btn-danger-ghost" name="action" value="delete" aria-label="{{ t('delete') }}">{{ t('delete') }}</button>
+    </form>
+  </td>
+</tr>
+{%- endmacro %}
+
+{% block content %}
+<section class="page-head page-head-admin">
+  <div class="container admin-head">
+    <div>
+      <h1>{{ t('admin_title') }}</h1>
+      <p class="lead">{{ session.admin }}</p>
+    </div>
+    <form method="post" action="{{ url_for('admin_logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-glass" type="submit">{{ t('logout') }}</button>
+    </form>
+  </div>
+</section>
+
+<section class="container section-tight">
+  <div class="kpis">
+    <div class="kpi"><span>{{ t('kpi_total') }}</span><strong>{{ kpi.total or 0 }}</strong></div>
+    <div class="kpi kpi-amber"><span>{{ t('kpi_pending') }}</span><strong>{{ kpi.pending or 0 }}</strong></div>
+    <div class="kpi kpi-green"><span>{{ t('kpi_approved') }}</span><strong>{{ kpi.approved or 0 }}</strong></div>
+    <div class="kpi kpi-red"><span>{{ t('kpi_abusive') }}</span><strong>{{ kpi.abusive or 0 }}</strong></div>
+  </div>
+
+  <div class="card table-card" id="pendientes">
+    <h2>{{ t('pending_title') }}</h2>
+    {% if pending %}
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>{{ t('col_date') }}</th><th>{{ t('col_service') }}</th><th>{{ t('col_amount') }}</th><th>{{ t('col_verdict') }}</th><th>{{ t('col_comment') }}</th><th>{{ t('col_actions') }}</th><th></th></tr></thead>
+      <tbody>{% for r in pending %}{{ report_row(r, True) }}{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">{{ t('no_pending') }}</p>{% endif %}
+  </div>
+
+  <div class="card table-card">
+    <h2>{{ t('recent_title') }}</h2>
+    {% if recent %}
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>{{ t('col_date') }}</th><th>{{ t('col_service') }}</th><th>{{ t('col_amount') }}</th><th>{{ t('col_verdict') }}</th><th>{{ t('col_comment') }}</th><th>{{ t('col_status') }}</th><th></th></tr></thead>
+      <tbody>{% for r in recent %}{{ report_row(r, False) }}{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">{{ t('no_recent') }}</p>{% endif %}
+  </div>
+
+  <div class="card table-card">
+    <h2>{{ t('prices_admin_title') }}</h2>
+    {% for z in zones %}
+    <h3 class="zone-subhead">{{ z.name }}</h3>
+    <div class="price-admin-list">
+      {% for it in items if it.zone_slug == z.slug %}
+      <form class="price-admin-row" id="item-{{ it.id }}" method="post" action="{{ url_for('admin_price', item_id=it.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="pa-name">{{ it.name }}</span>
+        <label><span>{{ t('col_min') }}</span><input name="price_min" inputmode="numeric" value="{{ it.price_min }}" data-money required></label>
+        <label><span>{{ t('col_max') }}</span><input name="price_max" inputmode="numeric" value="{{ it.price_max }}" data-money required></label>
+        <button class="btn btn-sm btn-primary" type="submit">{{ t('save') }}</button>
+      </form>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

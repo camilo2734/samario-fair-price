@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import zone_visual, verdict_icon %}
+{% block title %}{{ t('nav_home') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="kicker">{{ t('hero_kicker') }}</p>
+      <h1>{{ t('hero_title_1') }} <span class="hl">{{ t('hero_title_2') }}</span></h1>
+      <p class="lead">{{ t('hero_sub') }}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent btn-lg" href="{{ url_for('calculator') }}">
+          {{ t('cta_check') }}
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-glass btn-lg" href="{{ url_for('prices') }}">{{ t('cta_prices') }}</a>
+      </div>
+    </div>
+
+    <aside class="legend-card reveal" aria-labelledby="legend-h">
+      <h2 id="legend-h">{{ t('legend_title') }}</h2>
+      <ul class="legend-list">
+        {% for v in ['fair', 'high', 'abusive', 'low'] %}
+        <li>
+          <span class="badge-icon badge-{{ v }}">{{ verdict_icon(v) }}</span>
+          <div><strong>{{ t('verdict_' ~ v) }}</strong><p>{{ t('verdict_' ~ v ~ '_d') }}</p></div>
+        </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64 C240 120 480 0 720 40 C960 80 1200 120 1440 56 V120 H0Z" fill="#f7fbfc"/>
+    <path d="M0 84 C260 130 520 30 760 64 C1000 98 1220 110 1440 80 V120 H0Z" fill="#f7fbfc" opacity=".6"/>
+  </svg>
+</section>
+
+<section class="stats container" aria-label="Resumen">
+  <div class="stat"><span class="stat-num">{{ stats['items'] }}</span><span class="stat-label">{{ t('stats_items') }}</span></div>
+  <div class="stat"><span class="stat-num">{{ stats['zones'] }}</span><span class="stat-label">{{ t('stats_zones') }}</span></div>
+  <div class="stat"><span class="stat-num">{{ stats['reports'] }}</span><span class="stat-label">{{ t('stats_reports') }}</span></div>
+</section>
+
+<section class="section container">
+  <h2 class="section-title center">{{ t('steps_title') }}</h2>
+  <ol class="steps">
+    {% for n, link in [(1, url_for('prices')), (2, url_for('calculator')), (3, url_for('report'))] %}
+    <li class="step reveal">
+      <span class="step-badge">{{ n }}</span>
+      <h3><a href="{{ link }}">{{ t('step' ~ n ~ '_t') }}</a></h3>
+      <p>{{ t('step' ~ n ~ '_d') }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="section container" id="zonas">
+  <div class="section-head">
+    <h2 class="section-title">{{ t('zones_title') }}</h2>
+    <p class="muted">{{ t('zones_sub') }}</p>
+  </div>
+  <div class="zone-grid">
+    {% for z in zones %}
+    <a class="zone-card reveal" href="{{ url_for('prices', zona=z.slug) }}">
+      <div class="zone-media">
+        {{ zone_visual(z) }}
+        <span class="zone-status status-{{ z.level }}"><span class="dot"></span>{{ t('status_' ~ z.level) }}</span>
+      </div>
+      <div class="zone-body">
+        <h3>{{ z.name }}</h3>
+        <p>{{ z.desc }}</p>
+        <div class="zone-meta">
+          <span>{{ z.n_items }} {{ t('services_n') }}</span>
+          <span class="arrow-link">{{ t('see_prices') }} →</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container">
+  <div class="notice">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    <div><strong>{{ t('disclaimer_title') }}</strong><p>{{ t('disclaimer') }}</p></div>
+  </div>
+</section>
+{% endblock %}

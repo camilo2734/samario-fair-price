@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import verdict_icon, field_error %}
+{% block title %}{{ t('calc_title') }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>{{ t('calc_title') }}</h1>
+    <p class="lead">{{ t('calc_sub') }}</p>
+  </div>
+</section>
+
+<section class="container section-tight two-col">
+  <form class="card form-card" method="post" action="{{ url_for('calculator') }}" novalidate data-service-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="field {% if errors.zone %}has-error{% endif %}">
+      <label for="zone">{{ t('f_zone') }}</label>
+      <select id="zone" name="zone" required data-zone-select {% if errors.zone %}aria-invalid="true" aria-describedby="err-zone"{% endif %}>
+        <option value="">{{ t('choose_zone') }}</option>
+        {% for z in zones %}<option value="{{ z.slug }}" {% if z.slug == form.zone %}selected{% endif %}>{{ z.name }}</option>{% endfor %}
+      </select>
+      {{ field_error(errors, 'zone') }}
+    </div>
+
+    <div class="field {% if errors.item %}has-error{% endif %}">
+      <label for="item">{{ t('f_service') }}</label>
+      <select id="item" name="item" required data-item-select data-selected="{{ form.item }}"
+              data-ph-service="{{ t('choose_service') }}" data-ph-zone="{{ t('choose_zone_first') }}"
+              {% if errors.item %}aria-invalid="true" aria-describedby="err-item"{% endif %}>
+        <option value="">{{ t('choose_service') if form.zone else t('choose_zone_first') }}</option>
+        {% for it in items_js if it.zone == form.zone %}
+        <option value="{{ it.id }}" {% if it.id|string == form.item %}selected{% endif %}>{{ it.name }}</option>
+        {% endfor %}
+      </select>
+      <p class="hint" data-range-hint hidden></p>
+      {{ field_error(errors, 'item') }}
+    </div>
+
+    <div class="field {% if errors.amount %}has-error{% endif %}">
+      <label for="amount">{{ t('f_amount') }}</label>
+      <div class="input-prefix">
+        <span aria-hidden="true">$</span>
+        <input id="amount" name="amount" type="text" inputmode="numeric" autocomplete="off" required
+               placeholder="{{ t('f_amount_ph') }}" value="{{ form.amount }}" data-money maxlength="12"
+               {% if errors.amount %}aria-invalid="true" aria-describedby="err-amount"{% endif %}>
+      </div>
+      {{ field_error(errors, 'amount') }}
+    </div>
+
+    <button class="btn btn-accent btn-lg btn-block" type="submit">{{ t('btn_check') }}</button>
+    <script type="application/json" id="items-data">{{ items_js|tojson }}</script>
+  </form>
+
+  <div class="card result-card {% if result %}verdict-{{ result.verdict }}{% else %}is-empty{% endif %}" aria-live="polite">
+    {% if result %}
+      <p class="eyebrow">{{ t('result_title') }}</p>
+      <div class="verdict-head">
+        <span class="badge-icon badge-xl badge-{{ result.verdict }} pop">{{ verdict_icon(result.verdict) }}</span>
+        <div>
+          <h2>{{ t('verdict_' ~ result.verdict) }}</h2>
+          <p>{{ t('verdict_' ~ result.verdict ~ '_d') }}</p>
+        </div>
+      </div>
+
+      <div class="gauge" style="--a: {{ result.gauge.a }}%; --b: {{ result.gauge.b }}%; --c: {{ result.gauge.c }}%; --m: {{ result.gauge.m }}%;">
+        <div class="gauge-track"></div>
+        <div class="gauge-marker"><span>{{ result.amount|cop }}</span></div>
+      </div>
+
+      <dl class="result-facts">
+        <div><dt>{{ result.item.name }}</dt><dd>{{ result.item.zone_name }}</dd></div>
+        <div><dt>{{ t('you_paid') }}</dt><dd class="big">{{ result.amount|cop }}</dd></div>
+        <div><dt>{{ t('ref_range') }}</dt><dd>{{ result.item.price_min|cop }} – {{ result.item.price_max|cop }}</dd></div>
+        {% if result.diff %}
+        <div><dt>&nbsp;</dt><dd class="diff">{{ result.diff }} % {{ t('over_max') if result.verdict in ['high', 'abusive'] else t('under_min') }}</dd></div>
+        {% endif %}
+      </dl>
+
+      <div class="result-actions">
+        {% if result.verdict in ['high', 'abusive'] %}
+        <a class="btn btn-accent" href="{{ url_for('report', item=result.item.id, monto=result.amount) }}">{{ t('report_this') }}</a>
+        {% endif %}
+        <a class="btn btn-outline" href="{{ url_for('calculator') }}">{{ t('check_other') }}</a>
+      </div>
+    {% else %}
+      <div class="traffic" aria-hidden="true"><span class="l red"></span><span class="l amber"></span><span class="l green"></span></div>
+      <p class="muted center">{{ t('calc_empty') }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('map_title') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>{{ t('map_title') }}</h1>
+    <p class="lead">{{ t('map_sub') }}</p>
+  </div>
+</section>
+
+<section class="container section-tight map-layout">
+  <div class="card map-card">
+    <div id="map" role="region" aria-label="{{ t('map_title') }}"
+         data-api="{{ url_for('api_zones') }}" data-prices-url="{{ url_for('prices') }}"
+         data-l-reports="{{ t('reports_word') }}" data-l-bad="{{ t('bad_rate') }}"
+         data-l-services="{{ t('services_n') }}" data-l-see="{{ t('see_prices') }}"
+         data-l-nodata="{{ t('status_nodata') }}"></div>
+    <p class="map-offline" id="map-offline" hidden>{{ t('map_offline') }}</p>
+  </div>
+
+  <aside class="card side-card">
+    <ul class="map-legend">
+      {% for lv in ['nodata', 'ok', 'warn', 'alert'] %}
+      <li><span class="dot lvl-{{ lv }}"></span>{{ t('map_l_' ~ lv) }}</li>
+      {% endfor %}
+    </ul>
+    <hr>
+    <ul class="zone-list">
+      {% for z in zones %}
+      <li>
+        <button type="button" class="zone-item" data-focus-zone="{{ z.slug }}">
+          <span class="dot lvl-{{ z.level }}"></span>
+          <span class="zone-item-name">{{ z.name }}</span>
+          <span class="zone-item-meta">{% if z.n_reports %}{{ z.n_reports }} {{ t('reports_word') }} · {{ z.bad_pct }} %{% else %}{{ t('status_nodata') }}{% endif %}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}" defer></script>{% endblock %}

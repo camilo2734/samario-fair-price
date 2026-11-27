@@ -1,0 +1,15 @@
+FOTOS DE LAS ZONAS
+==================
+Pon aquí una foto por zona con EXACTAMENTE estos nombres (jpg, jpeg, png o webp):
+
+  rodadero.jpg       -> El Rodadero
+  centro.jpg         -> Centro Histórico
+  taganga.jpg        -> Taganga
+  playa-blanca.jpg   -> Playa Blanca
+  minca.jpg          -> Minca
+  tayrona.jpg        -> Tayrona (El Zaino)
+  aeropuerto.jpg     -> Aeropuerto Simón Bolívar
+
+Si una zona no tiene foto, la página muestra automáticamente una ilustración.
+Usa fotos propias o con licencia libre (por ejemplo, Wikimedia Commons) y cita al autor.
+Tamaño recomendado: 1200 x 750 px, menos de 400 KB.

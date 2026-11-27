@@ -1,0 +1,100 @@
+{# Ilustraciones vectoriales de cada tipo de zona (se usan si la zona no tiene foto propia). #}
+{% macro illustration(kind) -%}
+<svg class="illus" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+{% if kind == 'beach' %}
+  <defs><linearGradient id="g-beach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67c9ee"/><stop offset="1" stop-color="#dff5fb"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#g-beach)"/>
+  <circle cx="318" cy="62" r="30" fill="#ffc35a"/><circle cx="318" cy="62" r="44" fill="#ffc35a" opacity=".18"/>
+  <path d="M0 132 Q100 118 200 132 T400 128 V240 H0Z" fill="#1fa2a6"/>
+  <path d="M0 150 Q110 138 220 150 T400 146 V240 H0Z" fill="#0b7f8c" opacity=".55"/>
+  <path d="M0 186 Q130 164 260 180 T400 172 V240 H0Z" fill="#f4e3c1"/>
+  <path d="M86 214 Q96 160 74 112" stroke="#7a5230" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#2e8b57"><ellipse cx="52" cy="106" rx="30" ry="8" transform="rotate(-18 52 106)"/><ellipse cx="98" cy="102" rx="30" ry="8" transform="rotate(20 98 102)"/><ellipse cx="62" cy="122" rx="26" ry="7" transform="rotate(-50 62 122)"/><ellipse cx="92" cy="120" rx="26" ry="7" transform="rotate(50 92 120)"/><ellipse cx="76" cy="96" rx="22" ry="7" transform="rotate(-85 76 96)"/></g>
+  <path d="M262 200 V156" stroke="#5b4636" stroke-width="3"/><path d="M226 160 Q262 124 298 160Z" fill="#ff6b4a"/><path d="M244 160 Q262 128 280 160Z" fill="#fff" opacity=".35"/>
+  <rect x="236" y="196" width="22" height="6" rx="2" fill="#0b4f6c"/><rect x="268" y="196" width="22" height="6" rx="2" fill="#0b4f6c"/>
+{% elif kind == 'city' %}
+  <defs><linearGradient id="g-city" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".55" stop-color="#ff8a7a"/><stop offset="1" stop-color="#8e6fd8"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#g-city)"/>
+  <circle cx="88" cy="132" r="34" fill="#ffe0a3" opacity=".85"/>
+  <rect x="0" y="196" width="400" height="44" fill="#3b2f5c"/>
+  <g fill="#fffaf2">
+    <rect x="150" y="112" width="132" height="86"/>
+    <path d="M144 114 L216 82 L288 114Z"/>
+    <rect x="236" y="56" width="40" height="142"/>
+    <path d="M232 60 Q256 22 280 60Z"/>
+    <rect x="252" y="16" width="8" height="18"/>
+  </g>
+  <g fill="#cdbfa6"><path d="M200 198 V164 Q216 146 232 164 V198Z"/><rect x="246" y="76" width="20" height="26" rx="10"/><circle cx="216" cy="102" r="7"/></g>
+  <path d="M338 200 Q344 150 330 116" stroke="#3b2f5c" stroke-width="6" fill="none"/>
+  <g fill="#3b2f5c"><ellipse cx="312" cy="112" rx="24" ry="6" transform="rotate(-20 312 112)"/><ellipse cx="350" cy="110" rx="24" ry="6" transform="rotate(25 350 110)"/><ellipse cx="330" cy="104" rx="18" ry="5" transform="rotate(-80 330 104)"/></g>
+{% elif kind == 'bay' %}
+  <defs><linearGradient id="g-bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#g-bay)"/>
+  <path d="M0 70 Q60 40 120 86 Q150 120 160 150 L0 160Z" fill="#a1885f"/>
+  <path d="M0 96 Q70 70 130 120 L140 150 L0 156Z" fill="#6f9a52"/>
+  <path d="M400 60 Q330 34 270 90 Q246 120 240 150 L400 160Z" fill="#a1885f"/>
+  <path d="M400 92 Q330 70 278 118 L262 150 L400 156Z" fill="#5d8c47"/>
+  <rect x="0" y="146" width="400" height="94" fill="#1fa2a6"/>
+  <path d="M0 170 Q100 160 200 170 T400 166" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+  <g><path d="M150 194 H206 L196 206 H160Z" fill="#ff6b4a"/><rect x="176" y="176" width="3" height="18" fill="#5b4636"/><path d="M179 176 L198 190 H179Z" fill="#fff"/></g>
+  <g><path d="M250 178 H290 L283 187 H257Z" fill="#ffc35a"/><path d="M292 214 H326 L320 222 H298Z" fill="#0b4f6c"/></g>
+  <rect x="0" y="222" width="400" height="18" fill="#f4e3c1"/>
+{% elif kind == 'mountain' %}
+  <defs><linearGradient id="g-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9efe0"/><stop offset="1" stop-color="#f4fbf6"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#g-mtn)"/>
+  <circle cx="300" cy="58" r="24" fill="#ffd27a"/>
+  <path d="M0 120 L80 52 L150 104 L230 40 L320 100 L400 64 V240 H0Z" fill="#9cc9a8"/>
+  <path d="M0 160 L70 100 L140 146 L220 92 L300 150 L400 110 V240 H0Z" fill="#4f9a6a"/>
+  <path d="M0 200 Q90 150 200 186 T400 170 V240 H0Z" fill="#2c6e49"/>
+  <rect x="0" y="134" width="400" height="18" fill="#fff" opacity=".35"/>
+  <g><rect x="250" y="168" width="36" height="24" fill="#fffaf2"/><path d="M244 170 L268 150 L292 170Z" fill="#c2563a"/><rect x="263" y="178" width="9" height="14" fill="#7a5230"/></g>
+  <g stroke="#2c3e50" stroke-width="2" fill="none" stroke-linecap="round"><path d="M110 60 q6 -6 12 0 q6 -6 12 0"/><path d="M150 44 q5 -5 10 0 q5 -5 10 0"/></g>
+{% elif kind == 'jungle' %}
+  <defs><linearGradient id="g-jng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec5e6"/><stop offset="1" stop-color="#d7f3fa"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#g-jng)"/>
+  <path d="M0 110 Q80 70 170 100 L170 140 L0 140Z" fill="#2c6e49"/>
+  <path d="M400 96 Q320 60 240 96 L240 140 L400 140Z" fill="#3d8a5a"/>
+  <rect x="0" y="134" width="400" height="60" fill="#1fa2a6"/>
+  <path d="M0 196 Q120 176 260 190 T400 184 V240 H0Z" fill="#f4e3c1"/>
+  <g fill="#8f8a83"><ellipse cx="300" cy="166" rx="56" ry="40"/><ellipse cx="356" cy="182" rx="38" ry="28"/><ellipse cx="248" cy="186" rx="30" ry="20"/></g>
+  <g fill="#b3aea6"><ellipse cx="290" cy="152" rx="30" ry="16"/><ellipse cx="350" cy="172" rx="18" ry="10"/></g>
+  <path d="M70 214 Q78 160 58 118" stroke="#6b4a2b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#1f6b3f"><ellipse cx="36" cy="112" rx="30" ry="8" transform="rotate(-18 36 112)"/><ellipse cx="82" cy="108" rx="30" ry="8" transform="rotate(20 82 108)"/><ellipse cx="46" cy="128" rx="26" ry="7" transform="rotate(-50 46 128)"/><ellipse cx="76" cy="126" rx="26" ry="7" transform="rotate(50 76 126)"/></g>
+{% else %}
+  <defs><linearGradient id="g-air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd8"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#g-air)"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="80" cy="60" rx="38" ry="12"/><ellipse cx="110" cy="54" rx="26" ry="12"/><ellipse cx="320" cy="96" rx="34" ry="10"/></g>
+  <g transform="translate(196 86) rotate(-12)" fill="#fffaf2">
+    <path d="M-80 0 Q-60 -12 60 -6 Q84 -4 90 0 Q84 6 60 6 Q-60 12 -80 0Z"/>
+    <path d="M-6 -4 L-34 -46 L-18 -46 L22 -4Z"/><path d="M-6 4 L-30 40 L-16 40 L22 4Z"/>
+    <path d="M-72 -2 L-86 -24 L-76 -24 L-60 -2Z"/>
+  </g>
+  <rect x="0" y="190" width="400" height="50" fill="#3a4a57"/>
+  <g fill="#fff"><rect x="20" y="212" width="40" height="5"/><rect x="100" y="212" width="40" height="5"/><rect x="180" y="212" width="40" height="5"/><rect x="260" y="212" width="40" height="5"/><rect x="340" y="212" width="40" height="5"/></g>
+  <g><rect x="322" y="128" width="14" height="62" fill="#e8edf2"/><rect x="312" y="114" width="34" height="18" rx="4" fill="#0b4f6c"/></g>
+{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro zone_visual(zone) -%}
+{% if zone.photo %}<img src="{{ zone.photo }}" alt="{{ zone.name }}" loading="lazy">{% else %}{{ illustration(zone.kind) }}{% endif %}
+{%- endmacro %}
+
+{% macro verdict_icon(v) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+{% if v == 'fair' %}<path d="M5 12.5l4.5 4.5L19 7.5"/>{% elif v == 'high' %}<path d="M12 7v6"/><path d="M12 17h.01"/>{% elif v == 'abusive' %}<path d="M7 7l10 10M17 7L7 17"/>{% else %}<path d="M12 6v12M7 13l5 5 5-5"/>{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro cat_icon(cat) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+{% if cat == 'transporte' %}<path d="M5 16V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v7"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/><path d="M5 11h14"/>
+{% elif cat == 'playa' %}<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v9"/><path d="M8 21h8"/>
+{% elif cat == 'comida' %}<path d="M4 3v8a3 3 0 0 0 3 3v7"/><path d="M10 3v8"/><path d="M7 3v8"/><path d="M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>
+{% else %}<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro field_error(errors, name) -%}
+{% if errors.get(name) %}<p class="field-error" id="err-{{ name }}">{{ errors[name] }}</p>{% endif %}
+{%- endmacro %}

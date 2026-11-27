@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import verdict_icon %}
+{% block title %}{{ t('report_ok_title') }}{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <div class="card success-card">
+    <svg class="success-check" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="none" stroke="#16a34a" stroke-width="6"/>
+      <path d="M24 41l11 11 22-23" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>{{ t('report_ok_title') }}</h1>
+    <p class="lead">{{ t('report_ok') }}</p>
+    {% if item %}
+    <div class="summary-row">
+      <span class="badge-icon badge-sm badge-{{ last.verdict }}">{{ verdict_icon(last.verdict) }}</span>
+      <span><strong>{{ item.name }}</strong> · {{ item.zone_name }} · {{ last.amount|cop }} — {{ t('verdict_' ~ last.verdict) }}</span>
+    </div>
+    {% endif %}
+    <div class="result-actions center">
+      <a class="btn btn-primary" href="{{ url_for('map_view') }}">{{ t('nav_map') }}</a>
+      <a class="btn btn-outline" href="{{ url_for('report') }}">{{ t('nav_report') }}</a>
+      <a class="btn btn-outline" href="{{ url_for('index') }}">{{ t('nav_home') }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

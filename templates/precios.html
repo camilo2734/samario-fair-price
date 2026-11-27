@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import cat_icon %}
+{% block title %}{{ t('prices_title') }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>{{ t('prices_title') }}</h1>
+    <p class="lead">{{ t('prices_sub') }}</p>
+  </div>
+</section>
+
+<section class="container section-tight">
+  <form class="toolbar" id="price-filters" action="{{ url_for('prices') }}" method="get" role="search">
+    <label class="search-field">
+      <span class="sr-only">{{ t('search_label') }}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="price-search" placeholder="{{ t('search_ph') }}" autocomplete="off">
+    </label>
+    <label class="select-field">
+      <span class="sr-only">{{ t('filter_zone') }}</span>
+      <select name="zona" id="zone-filter">
+        <option value="">{{ t('all_zones') }}</option>
+        {% for z in zones %}<option value="{{ z.slug }}" {% if z.slug == sel_zone %}selected{% endif %}>{{ z.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="chips" role="group" aria-label="{{ t('filter_cat') }}">
+      <button type="submit" name="cat" value="" class="chip" aria-pressed="{{ 'true' if not sel_cat else 'false' }}" data-cat="">{{ t('all_cats') }}</button>
+      {% for c in categories %}
+      <button type="submit" name="cat" value="{{ c }}" class="chip" aria-pressed="{{ 'true' if c == sel_cat else 'false' }}" data-cat="{{ c }}">{{ cat_icon(c) }}{{ t('cat_' ~ c) }}</button>
+      {% endfor %}
+    </div>
+  </form>
+
+  <p class="result-count" aria-live="polite">{{ t('showing') }} <strong id="count-num">{{ items|length }}</strong> {{ t('services_n') }}</p>
+
+  <div class="price-grid" id="price-grid">
+    {% for it in items %}
+    {% set hidden = (sel_zone and it.zone_slug != sel_zone) or (sel_cat and it.category != sel_cat) %}
+    <article class="price-card{% if hidden %} is-hidden{% endif %}" data-zone="{{ it.zone_slug }}" data-cat="{{ it.category }}"
+             data-search="{{ (it.name ~ ' ' ~ it.detail ~ ' ' ~ it.zone_name ~ ' ' ~ t('cat_' ~ it.category))|lower }}">
+      <div class="price-top">
+        <span class="pill">{{ it.zone_name }}</span>
+        <span class="cat-tag cat-{{ it.category }}">{{ cat_icon(it.category) }}{{ t('cat_' ~ it.category) }}</span>
+      </div>
+      <h3>{{ it.name }}</h3>
+      <p class="muted">{{ it.detail }}</p>
+      <div class="price-range">
+        <span class="label">{{ t('range') }}</span>
+        <span class="amount">{{ it.price_min|cop }} <span class="sep">–</span> {{ it.price_max|cop }}</span>
+        <span class="range-bar" aria-hidden="true"><span></span></span>
+      </div>
+      <a class="btn btn-outline btn-block" href="{{ url_for('calculator', item=it.id) }}">{{ t('check_this') }}</a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="empty-state" id="price-empty" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="18" fill="none" stroke="#1fa2a6" stroke-width="5"/><path d="M42 42l12 12" stroke="#0b4f6c" stroke-width="6" stroke-linecap="round"/></svg>
+    <p>{{ t('no_results') }}</p>
+    <button type="button" class="btn btn-outline btn-sm" id="clear-filters">{{ t('clear_filters') }}</button>
+  </div>
+
+  <div class="notice notice-soft">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    <div><strong>{{ t('disclaimer_title') }}</strong><p>{{ t('disclaimer') }}</p></div>
+  </div>
+</section>
+{% endblock %}

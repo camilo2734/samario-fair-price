@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import field_error, verdict_icon %}
+{% block title %}{{ t('report_title') }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>{{ t('report_title') }}</h1>
+    <p class="lead">{{ t('report_sub') }}</p>
+  </div>
+</section>
+
+<section class="container section-tight two-col">
+  <form class="card form-card" method="post" action="{{ url_for('report') }}" novalidate data-service-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="field-row">
+      <div class="field {% if errors.zone %}has-error{% endif %}">
+        <label for="zone">{{ t('f_zone') }}</label>
+        <select id="zone" name="zone" required data-zone-select {% if errors.zone %}aria-invalid="true" aria-describedby="err-zone"{% endif %}>
+          <option value="">{{ t('choose_zone') }}</option>
+          {% for z in zones %}<option value="{{ z.slug }}" {% if z.slug == form.zone %}selected{% endif %}>{{ z.name }}</option>{% endfor %}
+        </select>
+        {{ field_error(errors, 'zone') }}
+      </div>
+      <div class="field {% if errors.item %}has-error{% endif %}">
+        <label for="item">{{ t('f_service') }}</label>
+        <select id="item" name="item" required data-item-select data-selected="{{ form.item }}"
+                data-ph-service="{{ t('choose_service') }}" data-ph-zone="{{ t('choose_zone_first') }}"
+                {% if errors.item %}aria-invalid="true" aria-describedby="err-item"{% endif %}>
+          <option value="">{{ t('choose_service') if form.zone else t('choose_zone_first') }}</option>
+          {% for it in items_js if it.zone == form.zone %}
+          <option value="{{ it.id }}" {% if it.id|string == form.item %}selected{% endif %}>{{ it.name }}</option>
+          {% endfor %}
+        </select>
+        <p class="hint" data-range-hint hidden></p>
+        {{ field_error(errors, 'item') }}
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field {% if errors.amount %}has-error{% endif %}">
+        <label for="amount">{{ t('f_amount') }}</label>
+        <div class="input-prefix">
+          <span aria-hidden="true">$</span>
+          <input id="amount" name="amount" type="text" inputmode="numeric" autocomplete="off" required
+                 placeholder="{{ t('f_amount_ph') }}" value="{{ form.amount }}" data-money maxlength="12"
+                 {% if errors.amount %}aria-invalid="true" aria-describedby="err-amount"{% endif %}>
+        </div>
+        {{ field_error(errors, 'amount') }}
+      </div>
+      <div class="field {% if errors.paid_on %}has-error{% endif %}">
+        <label for="paid_on">{{ t('f_date') }}</label>
+        <input id="paid_on" name="paid_on" type="date" required value="{{ form.paid_on }}" min="{{ min_date }}" max="{{ today }}"
+               {% if errors.paid_on %}aria-invalid="true" aria-describedby="err-paid_on"{% endif %}>
+        {{ field_error(errors, 'paid_on') }}
+      </div>
+    </div>
+
+    <div class="field {% if errors.comment %}has-error{% endif %}">
+      <label for="comment">{{ t('f_comment') }}</label>
+      <textarea id="comment" name="comment" rows="3" maxlength="300" placeholder="{{ t('f_comment_ph') }}" data-counter="comment-count">{{ form.comment }}</textarea>
+      <p class="hint right"><span id="comment-count">{{ form.comment|length }}</span>/300 {{ t('chars') }}</p>
+      {{ field_error(errors, 'comment') }}
+    </div>
+
+    <div class="field {% if errors.confirm %}has-error{% endif %}">
+      <label class="check">
+        <input type="checkbox" name="confirm" value="1" {% if form.confirm == '1' %}checked{% endif %} required>
+        <span>{{ t('f_confirm') }}</span>
+      </label>
+      {{ field_error(errors, 'confirm') }}
+    </div>
+
+    <button class="btn btn-accent btn-lg btn-block" type="submit">{{ t('btn_report') }}</button>
+    <script type="application/json" id="items-data">{{ items_js|tojson }}</script>
+  </form>
+
+  <aside class="card side-card">
+    <h2>{{ t('report_why') }}</h2>
+    <ul class="why-list">
+      <li><span class="why-ico">🧭</span>{{ t('report_why_1') }}</li>
+      <li><span class="why-ico">🗺️</span>{{ t('report_why_2') }}</li>
+      <li><span class="why-ico">🔒</span>{{ t('report_why_3') }}</li>
+    </ul>
+    <hr>
+    <h3>{{ t('legend_title') }}</h3>
+    <ul class="legend-list compact">
+      {% for v in ['fair', 'high', 'abusive'] %}
+      <li><span class="badge-icon badge-sm badge-{{ v }}">{{ verdict_icon(v) }}</span><div><strong>{{ t('verdict_' ~ v) }}</strong><p>{{ t('verdict_' ~ v ~ '_d') }}</p></div></li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>
+{% endblock %}

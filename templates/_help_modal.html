@@ -1,0 +1,81 @@
+<div class="modal" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="modal-backdrop" data-close-help></div>
+  <div class="modal-panel" tabindex="-1">
+    <header class="modal-head">
+      <div>
+        <h2 id="help-title">{{ t('help_title') }}</h2>
+        <p class="muted">{{ t('help_sub') }}</p>
+      </div>
+      <button type="button" class="icon-btn" data-close-help aria-label="{{ t('close') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="{{ t('help_title') }}">
+      <button role="tab" id="tab-use" aria-controls="panel-use" aria-selected="true">{{ t('help_tab_use') }}</button>
+      <button role="tab" id="tab-how" aria-controls="panel-how" aria-selected="false" tabindex="-1">{{ t('help_tab_how') }}</button>
+      <button role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">{{ t('help_tab_faq') }}</button>
+      <button role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1">{{ t('help_tab_pdf') }}</button>
+    </div>
+
+    <div class="modal-body">
+      <section role="tabpanel" id="panel-use" aria-labelledby="tab-use">
+        {% for section in help.use %}
+        <details class="help-step" {% if loop.first %}open{% endif %}>
+          <summary><span class="step-num">{{ loop.index }}</span>{{ section.title }}</summary>
+          <ol>{% for s in section.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+        </details>
+        {% endfor %}
+      </section>
+
+      <section role="tabpanel" id="panel-how" aria-labelledby="tab-how" hidden>
+        <h3>{{ help.verdict_title }}</h3>
+        <p class="muted">{{ help.verdict_intro }}</p>
+        <ul class="legend-list compact">
+          {% for v in ['low', 'fair', 'high', 'abusive'] %}
+          <li><span class="dot dot-{{ v }}"></span><strong>{{ help.verdicts[loop.index0][1] }}</strong> — {{ help.verdicts[loop.index0][2] }}</li>
+          {% endfor %}
+        </ul>
+        <h3>{{ help.how_title }}</h3>
+        <div class="how-grid">
+          {% for title, text in help.how %}
+          <article class="how-card"><h4>{{ title }}</h4><p>{{ text }}</p></article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" hidden>
+        {% for q, a in help.faq %}
+        <details class="faq"><summary>{{ q }}</summary><p>{{ a }}</p></details>
+        {% endfor %}
+      </section>
+
+      <section role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" hidden>
+        <div class="pdf-box">
+          <svg class="pdf-art" viewBox="0 0 80 96" aria-hidden="true">
+            <path d="M8 4h44l20 20v64a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff" stroke="#0b4f6c" stroke-width="3"/>
+            <path d="M52 4v16a4 4 0 0 0 4 4h16" fill="#e6f6f6" stroke="#0b4f6c" stroke-width="3"/>
+            <rect x="14" y="56" width="52" height="20" rx="4" fill="#ff6b4a"/>
+            <text x="40" y="70.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Poppins, sans-serif">PDF</text>
+            <rect x="14" y="30" width="30" height="4" rx="2" fill="#1fa2a6"/><rect x="14" y="40" width="44" height="4" rx="2" fill="#cfe3ea"/>
+          </svg>
+          <div>
+            <h3>{{ t('pdf_title') }}</h3>
+            <p class="muted">{{ t('pdf_desc') }}</p>
+          </div>
+        </div>
+        <div class="pdf-options">
+          {% for code in ['es', 'en'] %}
+          <div class="pdf-option">
+            <span class="pdf-lang">{{ t('pdf_' ~ code) }}</span>
+            <div class="pdf-actions">
+              <a class="btn btn-outline btn-sm" href="{{ url_for('manual_pdf', lang=code) }}" target="_blank" rel="noopener">{{ t('pdf_view') }}</a>
+              <a class="btn btn-primary btn-sm" href="{{ url_for('manual_pdf', lang=code, descargar=1) }}" download>{{ t('pdf_download') }}</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

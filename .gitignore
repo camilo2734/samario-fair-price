@@ -1,0 +1,14 @@
+# Entorno y caché de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Datos locales: base de datos y clave secreta (se crean al iniciar)
+instance/
+*.db
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

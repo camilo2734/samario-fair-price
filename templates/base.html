@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Samario Fair Price</title>
+  <meta name="description" content="{{ t('tagline') }}">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ page|default('other') }}">
+  <a class="skip-link" href="#main">{{ t('skip') }}</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Samario Fair Price">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0b4f6c"/>
+          <circle cx="26" cy="15" r="6.5" fill="#ff6b4a"/>
+          <path d="M5 25 Q12 20 20 25 T35 25" stroke="#1fa2a6" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M8 31 Q14 27 20 31 T32 31" stroke="#f4e3c1" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Samario</strong> Fair Price</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="{{ t('menu') }}">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Principal">
+        <a href="{{ url_for('index') }}" {% if page == 'home' %}aria-current="page"{% endif %}>{{ t('nav_home') }}</a>
+        <a href="{{ url_for('prices') }}" {% if page == 'prices' %}aria-current="page"{% endif %}>{{ t('nav_prices') }}</a>
+        <a href="{{ url_for('calculator') }}" {% if page == 'check' %}aria-current="page"{% endif %}>{{ t('nav_check') }}</a>
+        <a href="{{ url_for('report') }}" {% if page == 'report' %}aria-current="page"{% endif %}>{{ t('nav_report') }}</a>
+        <a href="{{ url_for('map_view') }}" {% if page == 'map' %}aria-current="page"{% endif %}>{{ t('nav_map') }}</a>
+        <div class="nav-actions">
+          <button class="btn-ghost nav-help" type="button" data-open-help>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/></svg>
+            {{ t('nav_help') }}
+          </button>
+          <a class="lang-toggle" href="{{ url_for('set_language', code='en' if lang == 'es' else 'es', next=request.full_path.rstrip('?')) }}"
+             hreflang="{{ 'en' if lang == 'es' else 'es' }}" title="{{ t('lang_switch') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg>
+            <span>{{ t('lang_switch_short') }}</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="toasts" role="status" aria-live="polite">
+      {% for cat, msg in messages %}
+      <div class="toast toast-{{ cat }}">
+        <span>{{ msg }}</span>
+        <button type="button" class="toast-close" aria-label="{{ t('close') }}">&times;</button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand"><strong>Samario</strong> Fair Price</p>
+        <p class="muted">{{ t('tagline') }}</p>
+        <p class="muted small">{{ t('footer_about') }}</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="{{ url_for('prices') }}">{{ t('nav_prices') }}</a>
+        <a href="{{ url_for('calculator') }}">{{ t('nav_check') }}</a>
+        <a href="{{ url_for('report') }}">{{ t('nav_report') }}</a>
+        <a href="{{ url_for('map_view') }}">{{ t('nav_map') }}</a>
+        <button type="button" class="link-btn" data-open-help>{{ t('nav_help') }}</button>
+        <a href="{{ url_for('admin') }}">{{ t('nav_admin') }}</a>
+      </nav>
+      <p class="footer-note small">{{ t('footer_note') }} © {{ year }}</p>
+    </div>
+  </footer>
+
+  <button class="help-fab" type="button" data-open-help aria-label="{{ t('nav_help') }}">?</button>
+
+  {% include '_help_modal.html' %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
